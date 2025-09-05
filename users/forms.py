@@ -97,7 +97,6 @@ class PasswordResetRequestForm(PasswordResetForm):
                 {"class": "form-control", "autocomplete": "off"}
             )
 
-        # Применяем метки на русском языке
         for field_name, label in self.Meta.labels.items():
             self.fields[field_name].label = label
 
