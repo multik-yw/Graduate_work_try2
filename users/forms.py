@@ -45,7 +45,6 @@ class UserRegistrationForm(BaseFormMixin, UserCreationForm):
             "password_entirely_numeric": _("Пароль не может состоять только из цифр."),
         }
 
-        # Применяем метки на русском языке
         for field_name, label in self.Meta.labels.items():
             self.fields[field_name].label = label
 
