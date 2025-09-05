@@ -1,0 +1,58 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<h2 class="text-center my-4">Наша команда</h2>
+
+<table class="table table-bordered">
+    <tbody>
+        <tr>
+            <td class="text-center">
+                <div class="btn btn-sm btn-outline-secondary" style="width: 19rem;">
+                    <img src="{{ MEDIA_URL }}team-chef.jpg" class="card-img-top" alt="Шеф-повар">
+                </div>
+            </td>
+            <td>
+                <div class="btn btn-sm btn-outline-secondary" style="width: 19rem;">
+                    <h5 class="card-title">Шеф-повар</h5>
+                    <p class="card-text">Джеймс Смит</p>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="text-center">
+                <div class="btn btn-sm btn-outline-secondary" style="width: 19rem;">
+                    <img src="{{ MEDIA_URL }}team-sommelier.jpg" class="card-img-top" alt="Сомелье">
+                </div>
+            </td>
+            <td>
+                <div class="btn btn-sm btn-outline-secondary" style="width: 19rem;">
+                    <h5 class="card-title">Сомелье</h5>
+                    <p class="card-text">Джон Адамсон</p>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="text-center">
+                <div class="btn btn-sm btn-outline-secondary" style="width: 19rem;">
+                    <img src="{{ MEDIA_URL }}service team.jpg" class="card-img-top" alt="Команда обслуживания">
+                </div>
+            </td>
+            <td>
+                <div class="btn btn-sm btn-outline-secondary" style="width: 19rem;">
+                    <h5 class="card-title">Команда обслуживания</h5>
+                    <p class="card-text">Лиам и Оливер Арнолд, Эва Макалистер</p>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="d-flex gap-2 justify-content-center my-4">
+    <a href="{% url 'reservations:about' %}" class="btn btn-sm btn-outline-secondary">Назад</a>
+    <a href="{% url 'reservations:main' %}" class="btn btn-sm btn-outline-secondary">На главную</a>
+</div>
+
+{% endblock %}

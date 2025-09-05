@@ -1,0 +1,33 @@
+{% extends 'reservations/home.html' %}
+
+{% block content %}
+<img src="{{ MEDIA_URL }}login.png" class="card-img-top" alt="Вход в систему">
+<p></p>
+
+<div class="container">
+    {% if messages %}
+        <div class="alert alert-info" role="alert">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="text-center">
+        <h5 class="mt-5">Вход в личный кабинет</h5>
+        <form class="row justify-content-center" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="col-10 col-md-6 bg-light p-4 rounded shadow-sm">
+                {{ form.as_p }}
+            </div>
+
+            <div class="col-md-12 mt-3">
+                <div class="text-center">
+                    <button type="submit" class="btn btn-lg btn-outline-primary">Войти</button>
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'users:password_reset' %}" role="button">Забыли пароль?</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

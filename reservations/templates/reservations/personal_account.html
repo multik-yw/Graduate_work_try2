@@ -1,0 +1,45 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    <p></p>
+    <h4 class="mt-4">Ваши текущие бронирования</h4>
+    <table class="table table-dark table-hover table-bordered">
+        <thead>
+            <tr>
+                <th><h6>Дата бронирования</h6></th>
+                <th><h6>Время начала</h6></th>
+                <th><h6>Столик №</h6></th>
+                <th><h6>Имя клиента</h6></th>
+                <th><h6>Действия</h6></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for object in object_list %}
+            <tr>
+                <td><p>{{ object.reserved_at|date:"d.m.Y" }}</p></td>
+                <td><p>{{ object.reserved_at|date:"H:i" }}</p></td>
+                <td><p>{{ object.table.number }}</p></td>
+                <td><p>{{ object.customer_name }}</p></td>
+                <td>
+                    <a class="btn btn-sm btn-outline-warning" href="{% url 'reservations:reservation_update' object.pk %}" role="button">Изменить</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'reservations:reservation_delete' object.pk %}" role="button">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-center mt-4">
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'reservations:reservation_create' %}" role="button">Создать новое бронирование</a>
+    </div>
+</div>
+
+{% endblock %}

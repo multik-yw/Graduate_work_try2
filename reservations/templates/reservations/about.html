@@ -1,0 +1,24 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<main class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <img src="{{ MEDIA_URL }}about.png" class="card-img-top" alt="История ресторана">
+    <p></p>
+    <div class="card-body">
+
+        <h1 class="card-title">Происхождение заведения</h1>
+        <p class="card-text">"Top's Restaurant" был основан в 1995 году в самом сердце Ванкувера, Канада. Этот ресторан стал символом кулинарного искусства, предлагая уникальные блюда, созданные с использованием свежих местных ингредиентов. Шеф-повар Джеймс, вдохновленный природой и культурой Канады, стремился создать пространство, где каждый гость может насладиться не только вкусной едой, но и атмосферой тепла и уюта.</p>
+        <p class="card-text">С первых дней своего существования "Top's Restaurant" завоевал сердца гурманов благодаря своему вниманию к деталям и инновационному подходу к классическим рецептам. Ресторан предлагает разнообразное меню, которое меняется в зависимости от сезона, и регулярно проводит кулинарные мастер-классы для желающих научиться искусству приготовления блюд.</p>
+        <a href="{% url 'reservations:history' %}" class="mt-auto text-white-50" style="font-weight: normal; font-size: 0.90rem;">Читать далее...</a>
+        <p></p>
+        <div class="d-flex gap-2 justify-content-center">
+            <a href="{% url 'reservations:mission' %}" class="btn btn-sm btn-outline-secondary">Миссия и ценности</a>
+            <a href="{% url 'reservations:team' %}" class="btn btn-sm btn-outline-secondary">Наша команда</a>
+            <a href="{% url 'reservations:main' %}" class="btn btn-sm btn-outline-secondary">Вернуться на главную</a>
+        </div>
+
+    </div>
+</main>
+
+{% endblock %}

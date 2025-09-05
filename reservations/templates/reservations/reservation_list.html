@@ -1,0 +1,66 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <p></p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <p></p>
+    <div class="row">
+        <div class="col-6">
+            <h4 class="text-primary">Форма бронирования стола</h4>
+            <form method="post">
+                {% csrf_token %}
+                <div class="col-12">
+                    {{ form.as_p }}
+                </div>
+                <p></p>
+                <button type="submit" class="btn btn-primary mb-0">
+                    {% if object %}
+                    Обновить
+                    {% else %}
+                    Создать новое бронирование
+                    {% endif %}
+                </button>
+
+                {% if from_personal_account and user.is_authenticated %}
+                <a class="btn btn-secondary mb-0" href="{% url 'reservations:personal_account' %}" role="button">Вернуться в личный кабинет</a>
+                {% endif %}
+            </form>
+        </div>
+
+        {% if not from_personal_account %}
+        <div class="col-6">
+            <h4 class="text-warning">Ваши текущие бронирования:</h4>
+            <table class="table table-striped table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th>Номер стола</th>
+                        <th>Дата бронирования</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                    <tr>
+                        <td>{{ reservation.table.number }}</td>
+                        <td>{{ reservation.reserved_at|date:"d.m.Y" }}</td>
+                        <td>{{ reservation.reserved_at|date:"H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

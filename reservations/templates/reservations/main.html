@@ -1,0 +1,23 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<main class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <img src="{{ MEDIA_URL }}about.png" class="card-img-top" alt="Top's Restaurant">
+    <p></p>
+
+    <div class="card-body">
+
+        <h1 class="card-title">Top's Restaurant</h1>
+        <p class="card-text">Добро пожаловать в Top's Restaurant — изысканное заведение, расположенное в самом сердце Ванкувера, Канада. Мы предлагаем уникальное сочетание традиционной канадской кухни и международных гастрономических влияний, создавая блюда, которые радуют глаз и вкус.</p>
+        <p class="card-text">С момента открытия в 1995 году, наш ресторан стал местом встреч для гурманов и ценителей хорошей еды. Интерьер ресторана сочетает в себе элементы современного дизайна и уютной атмосферы, что делает его идеальным местом как для романтического ужина, так и для деловых встреч.</p>
+
+        <div class="d-flex gap-2 justify-content-center">
+            <a href="{% url 'reservations:services' %}" class="btn btn-sm btn-outline-secondary">Наши услуги</a>
+            <a href="{% url 'reservations:contacts' %}" class="btn btn-sm btn-outline-secondary">Связаться с нами</a>
+        </div>
+
+    </div>
+</main>
+
+{% endblock %}

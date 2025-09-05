@@ -1,0 +1,62 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<main class="px-3">
+    <div class="container">
+        <p></p>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="btn btn-outline-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <p></p>
+
+        <div class="row">
+            <div class="col-6 btn btn-sm btn-outline-secondary">
+                <h4>Наши Контакты</h4>
+                <p></p>
+                <div style="width: 18rem;">
+                    <p>Адрес: 123, Maple Street, Vancouver, BC, Canada</p>
+                    <p>Часы работы: ежедневно с 10:00 до 21:00</p>
+                    <p>Телефон: +1 604 123 4567</p>
+                    <p>Веб-сайт: tops-restaurant.com</p>
+                    <p>Instagram: @tops_restaurant</p>
+                </div>
+            </div>
+
+            <div class="col-6 btn btn-sm btn-outline-secondary">
+                <h4>Связаться с нами</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name">Ваше имя:</label>
+                        <input type="text" name="name" class="form-control" id="name" placeholder="Введите ваше имя" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone">Ваш телефон:</label>
+                        <input type="text" name="phone" class="form-control" id="phone" placeholder="Введите Ваш номер телефона" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="message">Ваше сообщение:</label>
+                        <textarea name="message" class="form-control" id="message" placeholder="Ваше сообщение" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-light">Отправить</button>
+                </form>
+            </div>
+        <p></p>
+        <div class="d-flex gap-2 justify-content-center">
+            <a href="{% url 'reservations:main' %}" class="btn btn-sm btn-outline-secondary">Вернуться на главную</a>
+            <a class="btn btn-sm btn-outline-secondary mb-0" href="{% url 'reservations:about' %}">Информация о ресторане</a>
+        </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

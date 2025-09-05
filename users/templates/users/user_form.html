@@ -1,0 +1,22 @@
+{% extends 'reservations/home.html' %}
+
+{% block content %}
+
+    <div class="container">
+        <h4 class="mt-4 text-center">Регистрация нового пользователя на сайте Top's Restaurant</h4>
+        <form class="row justify-content-center" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="col-10 col-md-8 p-4 border rounded bg-light shadow-sm">
+                <h5 class="text-center mb-3">Пожалуйста, заполните форму ниже:</h5>
+                {{ form.as_p }}
+            </div>
+
+            <div class="col-md-12 mt-3">
+                <div class="text-center">
+                    <button type="submit" class="btn btn-lg btn-outline-primary">Зарегистрироваться</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

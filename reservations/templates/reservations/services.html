@@ -1,0 +1,39 @@
+{% extends 'reservations/home.html' %}
+{% load my_tags %}
+{% block content %}
+
+<main class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <img src="{{ MEDIA_URL }}services.png" class="card-img-top" alt="Услуги ресторана">
+    <p></p>
+
+    <div class="card text-white bg-dark mb-3" style="max-width: 50rem;">
+        <div class="card-header text-center">Наши Услуги</div>
+        <div class="card-body">
+            <div class="service-item d-flex align-items-center mb-3">
+                {% load static %}
+                <p class="card-text mb-0">Удобное онлайн-бронирование столиков.</p>
+            </div>
+
+            <div class="service-item d-flex align-items-center mb-3">
+                <p class="card-text mb-0">Комфортабельная игровая зона для детей и мастер-классы.</p>
+            </div>
+
+            <div class="service-item d-flex align-items-center mb-3">
+                <p class="card-text">Организация и проведение различных торжеств и мероприятий.</p>
+            </div>
+
+            <div class="service-item d-flex align-items-center mb-3">
+                <p class="card-text">Кейтеринг на высшем уровне для любых мероприятий.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-center">
+        <a href="{% url 'reservations:main' %}" class="btn btn-sm btn-outline-secondary">Вернуться на главную</a>
+        <a class="btn btn-sm btn-outline-secondary mb-0" href="{% url 'reservations:about' %}">Узнать о ресторане</a>
+    </div>
+
+</main>
+
+{% endblock %}
