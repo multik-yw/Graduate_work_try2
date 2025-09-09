@@ -5,7 +5,7 @@ from reservations.views import (AboutPageView, ContactsView, FeedbackView, MainP
                                 MissionView, PersonalAccountView,
                                 CreateReservationView, DeleteReservationView,
                                 ReservationListView, UpdateReservationView,
-                                ServicesView, TeamView, HistoryView)
+                                ServicesView, TeamView, HistoryView, restaurant_info_view, team_management_view)
 
 app_name = ReservationsConfig.name
 
@@ -37,4 +37,6 @@ urlpatterns = [
     path(
         "personal_account/", PersonalAccountView.as_view(), name="personal_account"
     ),
+    path('restaurant-info/', restaurant_info_view, name='restaurant_info'),
+    path('team-management/', team_management_view, name='team_management'),
 ]

@@ -1,0 +1,18 @@
+{% extends 'reservations/home.html' %}
+
+{% block content %}
+<div class="container">
+    <h1>Наша команда</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Добавить члена команды</button>
+    </form>
+    <h2>Члены команды:</h2>
+    <ul>
+        {% for member in team_members %}
+            <li>{{ member.name }} - {{ member.position }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -14,8 +14,8 @@ from django.views.generic import (
     UpdateView,
 )
 
-from reservations.forms import TableReservationForm
-from reservations.models import Booking, DiningEstablishment
+from reservations.forms import TableReservationForm, RestaurantInfoForm, TeamMemberForm
+from reservations.models import Booking, DiningEstablishment, RestaurantInfo, TeamMember
 
 
 def home(request):
@@ -229,3 +229,31 @@ class HistoryView(TemplateView):
     """Представление страницы истории."""
 
     template_name = "reservations/history.html"
+
+
+def restaurant_info_view(request):
+    restaurant_info = RestaurantInfo.objects.first()
+    if request.method == "POST":
+        form = RestaurantInfoForm(request.POST, instance=restaurant_info)
+        if form.is_valid():
+            form.save()
+            return redirect("reservations:restaurant_info")
+    else:
+        form = RestaurantInfoForm(instance=restaurant_info)
+    return render(request, "reservations/restaurant_info.html", {"form": form})
+
+
+def team_management_view(request):
+    team_members = TeamMember.objects.all()
+    if request.method == "POST":
+        form = TeamMemberForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect("reservations:team_management")
+    else:
+        form = TeamMemberForm()
+    return render(
+        request,
+        "reservations/team_management.html",
+        {"team_members": team_members, "form": form},
+    )
