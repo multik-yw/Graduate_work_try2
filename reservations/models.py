@@ -85,3 +85,22 @@ class Booking(models.Model):
         verbose_name = "Бронирование"
         verbose_name_plural = "Бронирования"
         ordering = ["reserved_at"]
+
+
+class RestaurantInfo(models.Model):
+    """Модель для хранения информации о ресторане."""
+    description = models.TextField(verbose_name="Описание ресторана")
+    mission = models.TextField(verbose_name="Миссия и ценности")
+
+    def __str__(self):
+        return "Информация о ресторане"
+
+
+class TeamMember(models.Model):
+    """Модель для хранения информации о членах команды."""
+    name = models.CharField(max_length=100, verbose_name="Имя")
+    position = models.CharField(max_length=100, verbose_name="Должность")
+    photo = models.ImageField(upload_to='team_photos/', verbose_name="Фото")
+
+    def __str__(self):
+        return self.name

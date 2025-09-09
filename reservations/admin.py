@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Booking, DiningEstablishment, DiningTable
+from .models import Booking, DiningEstablishment, DiningTable, RestaurantInfo, TeamMember
 
 
 @admin.register(Booking)
@@ -37,3 +37,12 @@ class DiningTableAdmin(admin.ModelAdmin):
     list_display = ("id", "number", "capacity")
     list_filter = ("number",)
     search_fields = ("number",)
+
+
+@admin.register(RestaurantInfo)
+class RestaurantInfoAdmin(admin.ModelAdmin):
+    list_display = ('id',)
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = ('name', 'position')

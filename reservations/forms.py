@@ -2,7 +2,7 @@
 from django import forms
 from django.forms import ModelForm
 
-from reservations.models import Booking, DiningEstablishment
+from reservations.models import Booking, DiningEstablishment, RestaurantInfo, TeamMember
 
 
 class BaseFormMixin:
@@ -55,3 +55,14 @@ class TableReservationForm(ModelForm):
             }
         )
         self.fields["owner"].widget.attrs.update({"class": "form-control"})
+
+
+class RestaurantInfoForm(forms.ModelForm):
+    class Meta:
+        model = RestaurantInfo
+        fields = ['description', 'mission']
+
+class TeamMemberForm(forms.ModelForm):
+    class Meta:
+        model = TeamMember
+        fields = ['name', 'position', 'photo']
